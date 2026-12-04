@@ -1,12 +1,13 @@
 # launch/mission.launch.py
 import os
-from ament_index_python.packages import get_package_share_directory as pkg
-from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
-from launch.conditions import IfCondition
-from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration as LC
+
 from launch_ros.actions import Node
+from launch import LaunchDescription
+from launch.conditions import IfCondition
+from launch.substitutions import LaunchConfiguration as LC
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from ament_index_python.packages import get_package_share_directory as pkg
+from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 
 def generate_launch_description():
@@ -14,12 +15,15 @@ def generate_launch_description():
     lab3 = pkg('trsa_lab3')
     root = os.path.expanduser('~/trsa_lab2')
     defaults = {
-        'bringup': 'true', 'runner': 'false', 'table_bridge': 'true',
-        'map': os.path.join(root, 'data', 'maps', 'warehouse.yaml'),
-        'params_file': '', 'run_name': 'run',
-        'results_root': os.path.join(root, 'ros2_ws', 'src', 'trsa_lab3', 'results'),
-        'tree_file': os.path.join(lab3, 'behavior_trees', 'main.xml'),
-        'jobs_file': os.path.join(lab3, 'config', 'jobs.yaml'),
+        'params_file'   : '', 
+        'run_name'      : 'run',
+        'bringup'       : 'true', 
+        'table_bridge'  : 'true',
+        'runner'        : 'false', 
+        'map'           : os.path.join(root, 'data', 'maps', 'warehouse.yaml'),
+        'results_root'  : os.path.join(root, 'ros2_ws', 'src', 'trsa_lab3', 'results'),
+        'tree_file'     : os.path.join(lab3, 'behavior_trees', 'main.xml'),
+        'jobs_file'     : os.path.join(lab3, 'config', 'jobs.yaml'),
     }
     args = [DeclareLaunchArgument(k, default_value=v) for k, v in defaults.items()]
 

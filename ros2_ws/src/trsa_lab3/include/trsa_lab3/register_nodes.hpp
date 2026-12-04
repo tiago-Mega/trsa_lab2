@@ -6,5 +6,5 @@
 #include "trsa_lab3/mission_context.hpp"
 
 namespace trsa_lab3 {
-void register_all(BT::BehaviorTreeFactory & f, std::shared_ptr<MissionContext> ctx);
+    void register_all(BT::BehaviorTreeFactory & f, std::shared_ptr<MissionContext> ctx);
 }

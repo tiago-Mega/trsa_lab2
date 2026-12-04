@@ -1,9 +1,11 @@
+#include <behaviortree_cpp/action_node.h>
+
+#include <rclcpp_action/rclcpp_action.hpp>
+
+#include <nav2_msgs/action/navigate_to_pose.hpp>
+
 #include "trsa_lab3/utils.hpp"
 #include "trsa_lab3/mission_context.hpp"
-
-#include <behaviortree_cpp/action_node.h>
-#include <rclcpp_action/rclcpp_action.hpp>
-#include <nav2_msgs/action/navigate_to_pose.hpp>
 
 namespace trsa_lab3 {
 using Nav = nav2_msgs::action::NavigateToPose;

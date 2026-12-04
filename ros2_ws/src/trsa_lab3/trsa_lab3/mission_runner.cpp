@@ -4,7 +4,6 @@
 #include <fstream>
 #include <iomanip>
 #include <sstream>
-#include <csignal>
 #include <filesystem>
 
 #include <rclcpp/rclcpp.hpp>

@@ -10,8 +10,7 @@
 
 namespace trsa_lab3 {
 
-inline geometry_msgs::msg::PoseStamped make_pose(
-  double x, double y, double yaw, const std::string & frame)
+inline geometry_msgs::msg::PoseStamped make_pose(double x, double y, double yaw, const std::string & frame)
 {
   geometry_msgs::msg::PoseStamped p;
   p.header.frame_id = frame;
@@ -38,8 +37,7 @@ inline geometry_msgs::msg::Polygon parse_footprint(const std::string & s)
   return poly;
 }
 
-inline bool bbox(const geometry_msgs::msg::Polygon & p,
-  double & x0, double & x1, double & y0, double & y1)
+inline bool bbox(const geometry_msgs::msg::Polygon & p, double & x0, double & x1, double & y0, double & y1)
 {
   if (p.points.empty()) {return false;}
   x0 = x1 = p.points[0].x;
