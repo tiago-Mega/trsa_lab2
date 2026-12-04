@@ -1,0 +1,55 @@
+<!-- behavior_trees/main.xml -->
+<root BTCPP_format="4" main_tree_to_execute="TransportFourTables">
+
+  <BehaviorTree ID="TransportFourTables">
+    <Sequence name="Mission">
+      <LoadJobs jobs_file="{jobs_file}"/>
+      <SubTree ID="TransferTable" _autoremap="true" table_id="T1" slot_id="Z1_A"
+               pickup_pose="{t1_pickup}" dropoff_pose="{z1a_drop}" exit_pose="{z1a_exit}"/>
+      <SubTree ID="TransferTable" _autoremap="true" table_id="T2" slot_id="Z2_A"
+               pickup_pose="{t2_pickup}" dropoff_pose="{z2a_drop}" exit_pose="{z2a_exit}"/>
+      <SubTree ID="TransferTable" _autoremap="true" table_id="T3" slot_id="Z1_B"
+               pickup_pose="{t3_pickup}" dropoff_pose="{z1b_drop}" exit_pose="{z1b_exit}"/>
+      <SubTree ID="TransferTable" _autoremap="true" table_id="T4" slot_id="Z2_B"
+               pickup_pose="{t4_pickup}" dropoff_pose="{z2b_drop}" exit_pose="{z2b_exit}"/>
+      <RetryUntilSuccessful num_attempts="{nav_retries}">
+        <NavigateToPose goal="{home_pose}" timeout_s="{nav_timeout_s}"/>
+      </RetryUntilSuccessful>
+      <VerifyStopped/>
+    </Sequence>
+  </BehaviorTree>
+
+  <BehaviorTree ID="TransferTable">
+    <Fallback name="TransferOrAbort">
+      <Sequence name="Transfer">
+        <ReserveSlot table_id="{table_id}" slot_id="{slot_id}" action="reserve"/>
+        <RetryUntilSuccessful num_attempts="{nav_retries}">
+          <NavigateToPose goal="{pickup_pose}" timeout_s="{nav_timeout_s}"/>
+        </RetryUntilSuccessful>
+        <VerifyStopped/>
+        <VerifyAcquisition table_id="{table_id}" mode="snapshot"/>
+        <SetLift target_m="{lift_up_m}"/>
+        <VerifyAcquisition table_id="{table_id}" mode="lifted"/>
+        <SetFootprint mode="loaded"/>
+        <RetryUntilSuccessful num_attempts="{nav_retries}">
+          <NavigateToPose goal="{dropoff_pose}" timeout_s="{nav_timeout_s}"/>
+        </RetryUntilSuccessful>
+        <VerifyAcquisition table_id="{table_id}" mode="lifted"/>
+        <VerifyStopped/>
+        <SetLift target_m="{lift_down_m}"/>
+        <VerifyAcquisition table_id="{table_id}" mode="released"/>
+        <SetFootprint mode="empty"/>
+        <RetryUntilSuccessful num_attempts="{nav_retries}">
+          <NavigateToPose goal="{exit_pose}" timeout_s="{nav_timeout_s}"/>
+        </RetryUntilSuccessful>
+        <MarkSlotOccupied slot_id="{slot_id}"/>
+        <RecordCompletion table_id="{table_id}" slot_id="{slot_id}" status="completed"/>
+      </Sequence>
+      <Sequence name="AbortJob">
+        <ReserveSlot table_id="{table_id}" slot_id="{slot_id}" action="release"/>
+        <RecordCompletion table_id="{table_id}" slot_id="{slot_id}" status="failed"/>
+        <AlwaysFailure/>
+      </Sequence>
+    </Fallback>
+  </BehaviorTree>
+</root>

@@ -1,0 +1,16 @@
+# config/mission.yaml
+mission_runner:
+  ros__parameters:
+    use_sim_time: true
+    tick_rate_hz: 20.0
+    max_runtime_s: 1800.0
+    enable_groot: true
+    lift_up_m: 0.12
+    lift_down_m: 0.02
+    nav_timeout_s: 120.0
+    max_retries: 2
+    table_pose_topic: "/world/amazon_warehouse/pose/info"
+    # Same as nav2.yaml, which already uses a polygon footprint
+    footprint_empty: "[[0.325, 0.275], [0.325, -0.275], [-0.225, -0.275], [-0.225, 0.275]]"
+    # TODO: robot + table outline in base_footprint, measure it
+    footprint_loaded: "[[0.55, 0.45], [0.55, -0.45], [-0.55, -0.45], [-0.55, 0.45]]"
